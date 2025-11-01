@@ -1,25 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import Card from "./components/Card";
+import dataa from "./data.json";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const App = () => {
+    let items = [];
+
+    // for (let i = 0; i < dataa.length; i++) {
+    //     items.push(<Card name={dataa[i].name} title={dataa[i].title} desc={dataa[i].desc} />);
+    // }
+    items = dataa.map((items) => <Card name={items.name} title={items.title} desc={items.desc} />);
+    return (
+        <div>
+            <h1 className="headingstyle text">bismillah</h1>
+            {items}
+        </div>
+    );
+};
 
 export default App;
